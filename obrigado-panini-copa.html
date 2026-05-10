@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obrigado pela sua compra!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --azul:   #0b1f6b;
+    --ouro:   #c9a94e;
+    --ouro-lt:#e8c96a;
+    --texto-lt:rgba(255,255,255,0.65);
+  }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--azul);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, #1a3fc4 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 90% 100%, #0a1955 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0-6l22-13V19L28 6 6 19v28l22 13z' fill='%23ffffff' fill-opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    width: 100%;
+    padding: 2.5rem 1.5rem 3rem;
+    text-align: center;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,169,78,0.12);
+    border: 1px solid rgba(201,169,78,0.4);
+    color: var(--ouro-lt);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 7px 20px;
+    border-radius: 40px;
+    margin-bottom: 2rem;
+  }
+
+  .check-circle {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, var(--ouro-lt) 0%, var(--ouro) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    box-shadow: 0 0 0 12px rgba(201,169,78,0.1), 0 0 0 24px rgba(201,169,78,0.05);
+    animation: pulso 2.5s ease-in-out infinite;
+  }
+
+  .check-circle svg { width: 44px; height: 44px; }
+
+  @keyframes pulso {
+    0%, 100% { box-shadow: 0 0 0 12px rgba(201,169,78,0.1), 0 0 0 24px rgba(201,169,78,0.05); }
+    50%       { box-shadow: 0 0 0 16px rgba(201,169,78,0.15), 0 0 0 32px rgba(201,169,78,0.04); }
+  }
+
+  h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--ouro);
+  }
+
+  .sub {
+    font-size: 1rem;
+    color: var(--texto-lt);
+    max-width: 380px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .btn-drive {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--ouro-lt) 0%, var(--ouro) 100%);
+    color: #0b1f6b;
+    font-family: 'Barlow', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 16px 42px;
+    border-radius: 10px;
+    letter-spacing: 0.3px;
+    transition: opacity 0.15s, transform 0.15s;
+    box-shadow: 0 8px 30px rgba(201,169,78,0.3);
+  }
+
+  .btn-drive:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(201,169,78,0.4);
+  }
+
+  .btn-drive:active { transform: translateY(0); }
+
+  .btn-drive svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .aviso {
+    margin-top: 1.75rem;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    text-align: left;
+  }
+
+  .aviso svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; color: var(--ouro); }
+
+  .aviso p {
+    font-size: 0.8rem;
+    color: var(--texto-lt);
+    line-height: 1.6;
+  }
+
+  .rodape { margin-top: 2.5rem; }
+
+  .estrelas {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 0.6rem;
+  }
+
+  .estrelas svg { width: 16px; height: 16px; fill: var(--ouro); }
+
+  .rodape p { font-size: 0.75rem; color: rgba(255,255,255,0.2); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <div class="selo">✦ Compra confirmada ✦</div>
+
+  <div class="check-circle">
+    <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 22L18.5 30.5L34 13" stroke="#0b1f6b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <h1>Obrigado pela<br>sua <em>compra!</em></h1>
+
+  <p class="sub">Seu pedido foi processado com sucesso. Clique abaixo para acessar todos os seus produtos digitais.</p>
+
+  <a class="btn-drive" href="https://drive.google.com/drive/folders/1at38TrcApd6t_D8fo3NmiaWccItN25M5?usp=drive_link" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2L2 19h20L12 2z" stroke="#0b1f6b" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M2 19l7-7m13 7l-7-7" stroke="#0b1f6b" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    Acessar meus produtos
+  </a>
+
+  <div class="aviso">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <p>Os arquivos abrem direto no Google Drive. Recomendamos fazer o download e salvar no seu dispositivo para acesso offline. Em caso de dúvidas, entre em contato via WhatsApp.</p>
+  </div>
+
+  <div class="rodape">
+    <div class="estrelas">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    </div>
+    <p>© 2026 · Produto digital. Todos os direitos reservados.</p>
+  </div>
+
+</div>
+
+</body>
+</html>
